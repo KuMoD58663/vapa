@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Vapa Tech Performance System – custom layer
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #131316;
+    color: #e4e1e6;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(214, 186, 255, 0.3);
+    color: #e4e1e6;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0e11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2d;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6800d1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(26, 26, 30, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #d6baff 0%, #00daf3 50%, #d6baff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    background-size: 200% auto;
+  }
+
+  .gradient-button {
+    background: linear-gradient(135deg, #6800d1 0%, #005661 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow-btn {
+    box-shadow:
+      0 0 20px rgba(104, 0, 209, 0.4),
+      0 0 40px rgba(104, 0, 209, 0.2);
+  }
+
+  .hero-glow-bg {
+    box-shadow: 0 0 120px 40px rgba(104, 0, 209, 0.1);
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Mobile menu slide-in */
+.mobile-menu-overlay {
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-menu-overlay.open {
+  transform: translateX(0);
+}
+
+/* ----- XML Advertising page helpers ----- */
+.code-block {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  background: #0e0e11;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stats-highlight {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+@keyframes pipeline {
+  0%   { left: 0;    width: 0;   opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { left: 100%; width: 0;   opacity: 0; }
+}
+.animate-pipeline-progress {
+  animation: pipeline 3s linear infinite;
+  width: 40px !important;
+  background: white;
+  box-shadow: 0 0 10px white;
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
